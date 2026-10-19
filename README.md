@@ -27,6 +27,9 @@ npm run preview
 
 # 创建一篇新文章草稿
 npm run new:article -- "文章标题" white-suit
+
+# 把 PNG/JPG 转为 WebP；默认输出到 public/images
+npm run image:webp -- tmp/cover.png
 ```
 
 ## 最常改的地方
@@ -104,6 +107,65 @@ imagePosition: "50% 40%"
 如果删除 `image` 这一行，卡片会自动恢复为原来的 Material You 纯色样例，不需要修改组件代码。
 
 建议使用横向 WebP、AVIF 或 JPG 图片，宽度约 1200–1600 像素，单张尽量控制在 500 KB 以内。`imageAlt` 应简短说明图片内容；纯装饰图片可以保留空字符串。
+
+### 把 PNG 或 JPG 转换为 WebP
+
+项目提供了图片转换命令：
+
+```powershell
+npm run image:webp -- <输入图片> [参数]
+```
+
+输入路径相对于项目根目录。未指定 `--output` 时，图片会输出到 `public/images`，文件名保持不变并改为 `.webp`。例如：
+
+```powershell
+npm run image:webp -- tmp/my-cover.png
+```
+
+生成文件为：
+
+```text
+public/images/my-cover.webp
+```
+
+随后在文章 Markdown 的 frontmatter 中引用；路径从 `public` 后面开始写，不要包含 `public/`，也不要添加开头的 `/`：
+
+```yaml
+image: "images/my-cover.webp"
+imageAlt: "简短描述图片内容"
+```
+
+可用参数：
+
+| 参数 | 作用 | 默认值 |
+| --- | --- | --- |
+| `--output <路径>` | 指定输出文件及目录 | `public/images/<原文件名>.webp` |
+| `--width <像素>` | 调整宽度；只设置宽度会保持原始比例 | 保留原始宽度 |
+| `--height <像素>` | 调整高度；只设置高度会保持原始比例 | 保留原始高度 |
+| `--quality <1-100>` | WebP 压缩质量，越高越清晰、文件越大 | `82` |
+| `--fit <模式>` | 同时设置宽高时的缩放方式，可用 `cover`、`contain`、`fill`、`inside`、`outside` | `cover` |
+| `--position <位置>` | `cover` 裁切时保留的区域，例如 `centre`、`north`、`south`、`east`、`west` | `centre` |
+| `--allow-enlarge` | 允许放大小于目标尺寸的图片 | 默认不放大 |
+
+只限制宽度并保持原始比例：
+
+```powershell
+npm run image:webp -- tmp/my-cover.jpg --width 1400 --quality 82
+```
+
+指定输出位置：
+
+```powershell
+npm run image:webp -- tmp/my-cover.png --output public/images/miku/about.webp
+```
+
+首页文章卡片推荐使用 **1400 × 800、quality 82、cover 居中裁切**：
+
+```powershell
+npm run image:webp -- tmp/my-cover.png --output public/images/my-cover.webp --width 1400 --height 800 --fit cover --position centre --quality 82
+```
+
+这套参数适合大部分横向插画和照片，通常能把文件控制在数百 KB 内。人物或主体靠近图片上方时，可把 `--position centre` 改为 `--position north`。命令默认不会放大小图；确实需要放大时再添加 `--allow-enlarge`。
 
 需要统一修改所有卡片的默认值时，可编辑：
 
