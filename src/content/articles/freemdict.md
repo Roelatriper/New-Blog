@@ -3,7 +3,7 @@ title: "好网站... : freeMdict网站推荐"
 description: "词典大全网站推荐！"
 category: "个人杂谈"
 publishedAt: 2026-10-03
-updatedAt: 2026-10-03
+updatedAt: 2026-10-20
 readingMinutes: 4
 featured: false
 accent: violet
