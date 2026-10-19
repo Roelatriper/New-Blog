@@ -3,12 +3,20 @@ title: "VS Code + MSYS2：在编辑器里运行 C++"
 description: "装好 GCC，让 VS Code 的运行按钮编译并启动你的第一份 C++ 程序。"
 category: "配置指南"
 publishedAt: 2026-09-20
-updatedAt: 2026-09-22
+updatedAt: 2026-10-20
 readingMinutes: 12
 featured: true
 accent: ink
 order: 10
 ---
+
+## 前言：更新日志
+
+     9.22：简化了表述。
+     10.20：新增该教程对多版本的支持，但未处理对应系统的故障应对方案。
+     
+### 注意：您使用多版本时遇上的问题不一定可通过本篇教程就能解决。
+
 
 这条路线以 **x86-64 Windows** 为例，适合想使用 VS Code、又愿意花一点时间把 C++ 环境配好的同学。**当你能运行这些，你就得到了~~Wonderful Answer~~!：在 VS Code 里点运行按钮，输入 `1 2`，看到 `3`。**
 
@@ -90,7 +98,28 @@ int main() {
 
 ## 后记
 
-这样，你便得到了一个项目的编译文件。但是如果打开新文件夹，要重新配置环境。
+### 对于环境配置的多版本支持
+
+对于那些使用MacOS还想用VSCode的人，我可以说这个过程几乎是傻瓜式的。
+
+使用clang编译器，你可以直接运行 ```clang --version ```，以获取xcode-command-tools
+
+使用gcc编译器，你可以看下面的步骤。
+
+首先安装homebrew。复制并粘贴这行代码到terminal中。
+
+```powershell
+/bin/zsh -c "$(curl -fsSL https://gitee.com/cunkai/HomebrewCN/raw/master/Homebrew.sh)"
+```
+
+然后运行:
+``` brew install gcc``` 
+
+接下来过程几乎和上面一样，vscode会自动检测你的clang编译器和gcc编译器位置。
+
+考虑到用Linux的人应该也不会看我这篇帖子，~~所以我就没做~~。
+
+总之，这样，你便得到了一个项目的编译文件。但是如果打开新文件夹，要重新配置环境。
 
 幸好，你已经有了样本，可以直接参考着配置新项目。
 
