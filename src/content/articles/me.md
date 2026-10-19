@@ -7,10 +7,10 @@ updatedAt: 2026-10-20
 readingMinutes: 5
 featured: false
 accent: mint
-# image: "images/your-image.jpg"
-imageAlt: ""
-imageBlur: 10
-imageBrightness: 0.62
+image: "images/miku/about.webp"
+imageAlt: "Miku 插画"
+imageBlur: 0
+imageBrightness: 1
 imagePosition: "center"
 draft: false
 order: 0

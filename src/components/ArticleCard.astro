@@ -29,16 +29,16 @@ const {
   imagePosition = "center"
 } = Astro.props;
 const href = `${import.meta.env.BASE_URL}articles/${id}/`;
-const imageUrl = id === "me" ? `${import.meta.env.BASE_URL}images/miku/about.webp` : image
+const imageUrl = image
   ? (/^(https?:|data:)/.test(image) ? image : `${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`)
   : undefined;
-const imageStyle = id === "me" ? "--card-blur:0px;--card-brightness:1;--card-position:center;" : `--card-blur:${imageBlur}px;--card-brightness:${imageBrightness};--card-position:${imagePosition};`;
+const imageStyle = `--card-blur:${imageBlur}px;--card-brightness:${imageBrightness};--card-position:${imagePosition};`;
 const glyph = category === "配置指南" ? "</>" : category === "基础原理" ? "{ }" : category === "科创情报" ? "✳" : "♪";
 const coverSeed = [...id].reduce((total, character) => total + (character.codePointAt(0) ?? 0), 0);
 const coverVariant = `cover-variant-${coverSeed % 6 + 1}`;
 ---
 
-<article class:list={["article-card", { featured, "about-card": id === "me" }]} data-category={category}>
+<article class:list={["article-card", { featured, "crisp-image": imageUrl && imageBlur === 0 }]} data-category={category}>
   <a href={href}>
     <div class:list={["card-art", `accent-${accent}`, { "has-image": imageUrl, [coverVariant]: !imageUrl }]} style={imageUrl ? imageStyle : undefined}>
       {imageUrl && <img class="card-image" src={imageUrl} alt={imageAlt} loading="lazy" decoding="async" />}
