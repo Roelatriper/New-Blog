@@ -1,0 +1,36 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+interface Props { title: string; description: string; eyebrow?: string; }
+const { title, description, eyebrow = "PERSONAL ASSISTANT · GOOGLE OAUTH" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`${title} · atri`} description={description}>
+  <main class="shell atri-info">
+    <nav class="atri-nav" aria-label="atri 应用文档">
+      <a href={`${base}atri/`}>atri 应用介绍</a>
+      <a href={`${base}atri/privacy/`}>隐私政策</a>
+      <a href={base}>返回博客 ↗</a>
+    </nav>
+    <header class="atri-heading">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+    <article class="atri-body"><slot /></article>
+  </main>
+</BaseLayout>
+<style>
+  .atri-info { max-width: 920px; padding-block: 2rem 6rem; }
+  .atri-nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; font-size: .9rem; }
+  .atri-nav a { color: var(--muted); text-decoration: underline; text-underline-offset: .25em; }
+  .atri-heading { padding-block: 3rem 1.5rem; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.15; margin: .8rem 0 1.2rem; }
+  .atri-body { padding: clamp(1.2rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow-wrap: anywhere; }
+  .atri-body :global(h2) { font-size: 1.5rem; line-height: 1.4; margin: 2.6rem 0 .8rem; scroll-margin-top: 6rem; }
+  .atri-body :global(h2:first-child) { margin-top: 0; }
+  .atri-body :global(p), .atri-body :global(li) { line-height: 1.9; }
+  .atri-body :global(li + li) { margin-top: .5rem; }
+  .atri-body :global(a) { text-decoration: underline; text-underline-offset: .2em; }
+  .atri-body :global(.notice) { border-left: .25rem solid var(--miku); background: var(--surface-2); padding: 1rem 1.2rem; border-radius: .4rem 1rem 1rem .4rem; }
+  .atri-body :global(.updated) { font-size: .9rem; color: var(--muted); }
+</style>

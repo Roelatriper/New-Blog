@@ -8,6 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:atri": "node --test scripts/test-atri-pages.mjs",
     "new:article": "node scripts/new-article.mjs",
     "image:webp": "node scripts/convert-webp.mjs"
   },

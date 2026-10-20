@@ -1,0 +1,25 @@
+---
+import AtriInfoLayout from "../../layouts/AtriInfoLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+<AtriInfoLayout title="atri 应用介绍" description="由白衣维护的个人自用助手，通过 Google 授权连接日程与办公工具。">
+  <h2>这是什么？</h2>
+  <p><strong>atri</strong> 是白衣为自己的助手登记的 Google OAuth 应用名称。助手运行在操作者自己的电脑上，通过 Hermes Agent 与本地脚本完成已获授权的任务；这两个网页只是应用介绍和隐私说明，不托管助手后台。</p>
+  <p class="notice">目前仅供维护者本人自用，不开放公众注册、安装或登录。本页不收集 Google 密码，也不会要求访客提交授权码或令牌。应用名称不表示获得 Google 官方认证。</p>
+
+  <h2>用来做什么？</h2>
+  <ul>
+    <li><strong>日程协助：</strong>读取 Google 日历生成晨间建议，并在操作者明确要求时创建或调整日程。</li>
+    <li><strong>邮件与办公任务：</strong>在操作者请求或确认后处理 Gmail 邮件、云端硬盘文件、文档和表格；需要时查询通讯录。</li>
+    <li><strong>可选的模型辅助：</strong>将任务所需的相关内容交给操作者配置的模型服务生成摘要、草稿或建议，并通过其选择的聊天渠道返回。</li>
+  </ul>
+  <p>授权范围不等于持续扫描：当前晨间任务读取日历，不读取 Gmail。发送邮件、分享文件及其他写入操作受操作者的授权与确认约束。当前 Google API 授权不含 YouTube；浏览器访问 YouTube 与此应用授权是两件事。</p>
+
+  <h2>授权与控制</h2>
+  <p>Google 权限通过 Google 自己的授权页面授予。凭据由本机程序保存，不放进博客或公开代码仓库。操作者可随时在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接设置</a>撤销 atri 的访问权，也可停用本机任务；撤销不会自动删除已有的本地记录。</p>
+  <p><a href={`${base}atri/privacy/`}><strong>阅读完整隐私政策 →</strong></a>，了解访问范围、外部处理、本地保留及删除方式。</p>
+
+  <h2>维护者与联系</h2>
+  <p>维护者：白衣（GitHub：<a href="https://github.com/Roelatriper">Roelatriper</a>）。应用支持与隐私问题：<a href="mailto:aresenetri@gmail.com">aresenetri@gmail.com</a>。请勿通过邮件或公开评论发送密码、授权码或访问令牌。</p>
+  <p class="updated">应用说明更新：2026-10-20。本页为独立应用文档，不属于博客文章列表。</p>
+</AtriInfoLayout>
