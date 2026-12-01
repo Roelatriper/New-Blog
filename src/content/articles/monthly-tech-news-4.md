@@ -4,7 +4,7 @@ description: "本期主要整理近期即将开展的竞赛。"
 category: "科创情报"
 publishedAt: 2026-12-01
 updatedAt: 2026-12-01
-readingMinutes: 5
+readingMinutes: 3
 featured: false
 accent: mint
 # image: "images/your-image.jpg"
@@ -12,8 +12,8 @@ imageAlt: ""
 imageBlur: 10
 imageBrightness: 0.62
 imagePosition: "center"
-draft: true
-order: 100
+draft: false
+order: 2
 ---
 
 按需所求即可。
