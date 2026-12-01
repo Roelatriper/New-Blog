@@ -26,7 +26,7 @@ npm run build
 npm run preview
 
 # 创建一篇新文章草稿
-npm run new:article -- "文章标题" white-suit
+npm run new:article -- "2X年X月科创情报" monthly-tech-news-x
 
 # 把 PNG/JPG 转为 WebP；默认输出到 public/images
 npm run image:webp -- tmp/cover.png
@@ -34,16 +34,16 @@ npm run image:webp -- tmp/cover.png
 
 ## 最常改的地方
 
-| 想修改什么 | 文件位置 |
-| --- | --- |
-| 首页更改 | `src/pages/index.astro` |
-| 网站名称、导航栏 | `src/components/Header.astro` |
-| 全站颜色、字号、卡片和暗色模式 | `src/styles/global.css` |
-| C++ 环境推荐与总流程 | `src/pages/articles/cpp-environment/index.astro` |
-| 推荐问题和判断结果 | `src/components/EnvironmentChooser.astro` |
-| 各条详细教程 | `src/content/articles/*.md` |
-| 页脚文字、页面标题规则 | `src/layouts/BaseLayout.astro` |
-| 左上角和浏览器页签图标 | `public/favicon.svg` |
+| 想修改什么                     | 文件位置                                           |
+| ------------------------------ | -------------------------------------------------- |
+| 首页更改                       | `src/pages/index.astro`                          |
+| 网站名称、导航栏               | `src/components/Header.astro`                    |
+| 全站颜色、字号、卡片和暗色模式 | `src/styles/global.css`                          |
+| C++ 环境推荐与总流程           | `src/pages/articles/cpp-environment/index.astro` |
+| 推荐问题和判断结果             | `src/components/EnvironmentChooser.astro`        |
+| 各条详细教程                   | `src/content/articles/*.md`                      |
+| 页脚文字、页面标题规则         | `src/layouts/BaseLayout.astro`                   |
+| 左上角和浏览器页签图标         | `public/favicon.svg`                             |
 
 ## 添加文章
 
@@ -137,15 +137,15 @@ imageAlt: "简短描述图片内容"
 
 可用参数：
 
-| 参数 | 作用 | 默认值 |
-| --- | --- | --- |
-| `--output <路径>` | 指定输出文件及目录 | `public/images/<原文件名>.webp` |
-| `--width <像素>` | 调整宽度；只设置宽度会保持原始比例 | 保留原始宽度 |
-| `--height <像素>` | 调整高度；只设置高度会保持原始比例 | 保留原始高度 |
-| `--quality <1-100>` | WebP 压缩质量，越高越清晰、文件越大 | `82` |
-| `--fit <模式>` | 同时设置宽高时的缩放方式，可用 `cover`、`contain`、`fill`、`inside`、`outside` | `cover` |
-| `--position <位置>` | `cover` 裁切时保留的区域，例如 `centre`、`north`、`south`、`east`、`west` | `centre` |
-| `--allow-enlarge` | 允许放大小于目标尺寸的图片 | 默认不放大 |
+| 参数                  | 作用                                                                                     | 默认值                            |
+| --------------------- | ---------------------------------------------------------------------------------------- | --------------------------------- |
+| `--output <路径>`   | 指定输出文件及目录                                                                       | `public/images/<原文件名>.webp` |
+| `--width <像素>`    | 调整宽度；只设置宽度会保持原始比例                                                       | 保留原始宽度                      |
+| `--height <像素>`   | 调整高度；只设置高度会保持原始比例                                                       | 保留原始高度                      |
+| `--quality <1-100>` | WebP 压缩质量，越高越清晰、文件越大                                                      | `82`                            |
+| `--fit <模式>`      | 同时设置宽高时的缩放方式，可用 `cover`、`contain`、`fill`、`inside`、`outside` | `cover`                         |
+| `--position <位置>` | `cover` 裁切时保留的区域，例如 `centre`、`north`、`south`、`east`、`west`    | `centre`                        |
+| `--allow-enlarge`   | 允许放大小于目标尺寸的图片                                                               | 默认不放大                        |
 
 只限制宽度并保持原始比例：
 
@@ -239,10 +239,10 @@ git push
 
 C++ 工具会更新。修改教程时优先核对这些官方来源：
 
-- 小熊猫 C++：<https://github.com/royqh1979/RedPanda-CPP>
-- Visual Studio：<https://visualstudio.microsoft.com/downloads/>
-- VS Code C++：<https://code.visualstudio.com/docs/cpp/config-mingw>
-- MSYS2：<https://www.msys2.org/>
+- 小熊猫 C++：[https://github.com/royqh1979/RedPanda-CPP](https://github.com/royqh1979/RedPanda-CPP)
+- Visual Studio：[https://visualstudio.microsoft.com/downloads/](https://visualstudio.microsoft.com/downloads/)
+- VS Code C++：[https://code.visualstudio.com/docs/cpp/config-mingw](https://code.visualstudio.com/docs/cpp/config-mingw)
+- MSYS2：[https://www.msys2.org/](https://www.msys2.org/)
 
 Dev-C++ 5.11 没有适合作为日常下载入口的现代官方页面。比赛兼容文章因此要求读者优先使用当届赛事、学校或教师提供的指定安装包。
 
