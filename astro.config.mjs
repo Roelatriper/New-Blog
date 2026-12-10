@@ -4,10 +4,10 @@ import { readFileSync } from "node:fs";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
-const [owner = "", repository = ""] = (process.env.GITHUB_REPOSITORY ?? "/").split("/");
-const isUserSite = repository.toLowerCase() === `${owner}.github.io`.toLowerCase();
-const site = process.env.SITE_URL ?? (owner ? `https://${owner}.github.io` : "http://localhost:4321");
-const base = process.env.BASE_PATH ?? (repository && !isUserSite ? `/${repository}` : "/");
+// const [owner = "", repository = ""] = (process.env.GITHUB_REPOSITORY ?? "/").split("/");
+// const isUserSite = repository.toLowerCase() === `${owner}.github.io`.toLowerCase();
+const site = process.env.SITE_URL ?? (owner ? `https://mikufans.cv` : "http://localhost:4321");
+const base = process.env.BASE_PATH ?? "/";
 const faviconVersion = createHash("sha256")
   .update(readFileSync(new URL("./public/favicon.svg", import.meta.url)))
   .digest("hex")
