@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = "白衣の博客 · 疲惫生活中的英雄梦想... ",
-  description = "白衣整理的科创情报、工具配置与杂。"
+  description = "白衣整理的科创情报、工具配置与杂谈。"
 } = Astro.props;
 ---
 
@@ -24,7 +24,6 @@ const {
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg?v=${__FAVICON_VERSION__}`} />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous" />
     <title>{title}</title>
     <script is:inline>
       const savedTheme = localStorage.getItem("baiyi-theme");

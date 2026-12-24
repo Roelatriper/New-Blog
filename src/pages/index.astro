@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 
 const entries = (await getCollection("articles", ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => a.data.order - b.data.order || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 const mainGuide = {
   id: "cpp-environment",
   data: {
@@ -32,7 +32,7 @@ const base = import.meta.env.BASE_URL;
         <div class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> 科创 · 代码 · 生活 <span class="hero-frequency" aria-hidden="true">39 / 01</span></div>
         <h1 id="hitokoto">已经很努力的加载了！...</h1>
         <script src="https://v1.hitokoto.cn/?encode=js&select=%23hitokoto" defer></script>
-        <p class="lede">这儿收录我整理的科创情报、工具配置和杂。挑感兴趣的读。</p>
+        <p class="lede">这儿收录我整理的科创情报、工具配置和杂谈。挑感兴趣的读。</p>
         <div class="hero-actions"><a class="primary-button" href="#articles">翻开笔记 <span aria-hidden="true">↘</span></a><a class="hero-about" href={`${base}articles/me/`}>认识一下我 ↗</a></div>
         <div class="hero-index"><span>{String(cards.length).padStart(2, "0")} 篇笔记</span><span>一点灵感，一点折腾。</span></div>
       </div>

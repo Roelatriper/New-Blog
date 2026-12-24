@@ -7,7 +7,7 @@ updatedAt: 2026-10-20
 readingMinutes: 5
 featured: false
 accent: mint
-image: "src/assets/ciallo_whale.jpg"
+image: "images/ciallo_whale.webp"
 imageAlt: ""
 imageBlur: 10
 imageBrightness: 0.62

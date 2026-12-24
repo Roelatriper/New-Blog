@@ -3,3 +3,4 @@ dist/
 .astro/
 .DS_Store
 .sites-runtime/
+tmp/

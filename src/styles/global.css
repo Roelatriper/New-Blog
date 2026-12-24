@@ -126,6 +126,7 @@ img { max-width: 100%; }
 .toc::-webkit-scrollbar { display: none; }
 .toc-title { margin: 0 0 0.5rem; color: var(--miku-deep); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .toc > a, .toc > button { padding: 0.58rem 0.75rem; border: 0; border-radius: 0.75rem; color: var(--muted); background: transparent; text-align: left; cursor: pointer; }
+.toc > a.toc-sub { padding-left: 1.45rem; font-size: 0.9em; opacity: 0.88; }
 .toc > a:hover, .toc > button:hover, .toc > a[aria-current="true"] { color: var(--ink); background: var(--surface); }
 .toc .article-search-trigger { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 0.9rem; padding: 0.78rem 0.9rem; color: var(--miku-ink); background: var(--miku); font-weight: 820; box-shadow: 0 0.55rem 1.3rem rgba(57,197,187,.2); }
 .toc .article-search-trigger:hover { color: var(--miku-ink); background: color-mix(in srgb, var(--miku) 82%, white); transform: translateY(-0.08rem); }
@@ -264,6 +265,7 @@ img { max-width: 100%; }
   .toc { position: static; display: flex; overflow-x: auto; padding-bottom: .3rem; }
   .toc-title { display: none; }
   .toc > a, .toc > button { flex: 0 0 auto; background: var(--surface); white-space: nowrap; }
+  .toc > a.toc-sub { padding-left: 0.75rem; }
   .toc .article-search-trigger { margin: 0; order: -1; background: var(--miku); }
   .article-content .competition-table { display: block; }
   .article-content .competition-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
